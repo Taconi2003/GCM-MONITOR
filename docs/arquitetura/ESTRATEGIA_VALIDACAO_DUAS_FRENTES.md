@@ -5,6 +5,9 @@
 As duas frentes podem avançar em paralelo. A aprovação de uma evidência passiva vale para a
 versão, a configuração e o cenário ensaiados. A liberação final para clientes segue a seção 13.5.
 
+A [revalidação de 14 de dezembro de 2026](../testes/REVALIDACAO_2026-12-14.md) registra a
+recompilação completa e os ensaios repetidos na build 26300 do Windows.
+
 ## A. Diagnóstico e monitoramento passivo
 
 - Manter os onze módulos disponíveis conforme as capacidades do equipamento. Avaliar o suporte por

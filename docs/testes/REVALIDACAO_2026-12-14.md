@@ -1,0 +1,76 @@
+# Revalidação da prévia 7 em 14 de dezembro de 2026
+
+Rodada executada no notebook de laboratório, Windows 11 x64 build 26300, em bateria.
+Código de referência `453ce8b`, branch `codex/validacao-frescor-termico`.
+As evidências anteriores foram produzidas na build 26200. O escopo desta rodada é a
+recompilação, a suíte automatizada, a publicação Windows e a validação passiva curta.
+
+## Compilação e suíte
+
+- Restore com versões travadas concluído. A solução Release compilou com zero avisos e erros,
+  usando SDK 10.0.403 e runtime 10.0.14 já disponíveis no projeto.
+- Passaram 110 testes unitários e 68 testes de integração. Sete casos opt-in ficaram fora da
+  suíte rápida. As provas de eventos nativos, instalação e coleta prolongada têm execução própria.
+- A renderização das cinco telas passou nos tamanhos previstos, incluindo o card de monitoramento
+  passivo em escala de 150% e os cenários térmicos sintéticos. Foram produzidos 33 PNGs e um PDF
+  demonstrativo em `.artifacts/ui/preview.7/`. A captura Início foi inspecionada visualmente.
+- TRX da suíte em `.artifacts/TestResults/`, com prefixo de data `2026-12-14_20_13_08`.
+
+## Pacote Windows e instalação
+
+O instalador self-contained foi produzido pelo roteiro existente, com runtime 10.0.14 e
+Inno Setup 7.1.1. A publicação padrão foi conferida quanto à exclusão dos componentes térmicos
+e do supervisor de laboratório.
+
+- Pacote local em
+  `.artifacts/installer/1.0.0-preview.7-e875d39b8ae84842b0e7c4424fca49da/GCMMonitor-Setup.exe`.
+- SHA-256 `D0D1637C4618B8B4F6FB2A138DC0E7A484903303ECFBA165F77C8DD35BC9F31C`.
+- A variante isolada do instalador passou na atualização da prévia 6 para a 7, reutilizando o
+  diretório instalado e preservando Histórico, preferências e PDF. Os três testes opt-in
+  verificaram criação de dados na prévia anterior, reabertura e coleta na atualizada e uso do
+  runtime incluído. A remoção seletiva preservou PDF externo, arquivo desconhecido e junção.
+- Evidências da instalação em
+  `.artifacts/installer/upgrade-513070aebc5444c3b4f85f026fbf2ee5/`.
+
+## Supervisor ocioso
+
+A prova com a observação nativa do Windows ligada e alimentação estável passou no protocolo 6.
+O filho ocioso encerrou em 4,017 s pelo prazo configurado. A evidência confirmou sua saída antes
+da resposta terminal. Resultado em
+`.artifacts/validation/windows-observation-c14cde417077451fb3e47c6bc84ad3a1/`.
+
+## Coleta passiva com o motor publicado
+
+A sessão de cinco minutos com os onze módulos passou no motor recém-publicado. Ela rodou em
+bateria e banco temporário, em paralelo com a prova do instalador isolado e a prova ociosa.
+
+| Medida | Resultado |
+| --- | ---: |
+| Tempo observado | 300,42 s |
+| Medições persistidas | 3.742 |
+| Registros reabertos | 451 |
+| Atualizações do motor | 702 |
+| Maior snapshot | 512 amostras |
+| Maior intervalo entre leituras válidas de RAM | 7,24 s |
+| Pico amostrado de memória privada do motor | 35,93 MiB |
+| Tamanho final da base | 2,38 MiB |
+| Integridade do SQLite | `quick_check` igual a `ok` |
+| PDF exportado e reaberto | 12 páginas |
+
+CPU, RAM, dispositivos e energia concluíram com dados completos. Os demais módulos ficaram
+parciais, com suas limitações preservadas. O banco e o PDF desse teste foram temporários.
+Resumo e TRX em `.artifacts/validation/notebook-06cdb99aba4f4d5893cf9b3ef6c66736/`.
+
+Ao todo, foram aprovadas 183 execuções nesta rodada, somando 178 da suíte, três do instalador,
+uma da observação ambiental estável e uma da coleta passiva. As capturas produzidas pela suíte
+usam dados demonstrativos. O pacote é uma prévia local com assinatura digital de produto pendente.
+
+## Próxima prova presencial
+
+As transições físicas de energia e suspensão com o supervisor atual exigem ensaios próprios.
+O estresse físico está bloqueado. O canal de temperatura direta exige o procedimento local de
+consentimento e confirmação do Windows. A qualificação da proteção térmica segue pendente.
+
+A prova seguinte usa `scripts/validate-windows-observation.ps1 -Expected Suspended` com filho
+ocioso. O técnico suspende após a prontidão e depois acorda o notebook. A análise cruza o aviso,
+o pedido de parada e a saída confirmada com os eventos de energia e a fase `Sleep`.
