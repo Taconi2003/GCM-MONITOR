@@ -279,6 +279,7 @@ Evidências em `.artifacts/validation/windows-observation-5f860fdecfaa40c0be3b50
 | Modern Standby, protocolo 4 | Uma tentativa expirou. Em outra, a saída ocorreu 39,159 s após o evento 506, perto da retomada. O evento 506 marca o início da sessão de Modern Standby e pode corresponder à etapa `Screen Off`. |
 | Modern Standby, protocolo 5, bateria | Três saídas ociosas antecederam a fase `Sleep` em 2,012 ms, 1,402 ms e 3,407 ms. Os tempos entre aviso e saída foram 5,655 ms, 5,586 ms e 4,097 ms. Houve também uma tentativa inconclusiva por prazo. |
 | Modern Standby, protocolo 5, tomada | O filho saiu 5,831 ms após o aviso. A saída ficou 0,134 ms depois do início de `Sleep` na correlação com SleepStudy e evento 566. A antecedência não foi demonstrada. |
+| Modern Standby, protocolo 6, bateria, build 26300 | Em 14 de dezembro, o filho ocioso saiu 5,4523 ms após o aviso e 7,6273 ms antes de `Sleep`, na correlação com o evento 566. O SleepStudy confirmou 25,45481 s de `Sleep` em bateria. [Rodada de dezembro](../testes/REVALIDACAO_2026-12-14.md). |
 
 O protocolo 5 solicita a parada no próprio aviso de suspensão. As margens de poucos milissegundos
 ficam expostas à latência de entrega do aviso, ao escalonamento sob carga, à saída do processo e à

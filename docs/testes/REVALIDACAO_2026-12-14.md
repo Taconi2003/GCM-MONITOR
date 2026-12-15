@@ -65,12 +65,44 @@ Ao todo, foram aprovadas 183 execuções nesta rodada, somando 178 da suíte, tr
 uma da observação ambiental estável e uma da coleta passiva. As capturas produzidas pela suíte
 usam dados demonstrativos. O pacote é uma prévia local com assinatura digital de produto pendente.
 
-## Próxima prova presencial
+## Roteiro da prova presencial
 
-As transições físicas de energia e suspensão com o supervisor atual exigem ensaios próprios.
+As transições físicas de energia e suspensão com o supervisor atual têm ensaios próprios.
 O estresse físico está bloqueado. O canal de temperatura direta exige o procedimento local de
 consentimento e confirmação do Windows. A qualificação da proteção térmica segue pendente.
 
-A prova seguinte usa `scripts/validate-windows-observation.ps1 -Expected Suspended` com filho
+A prova usa `scripts/validate-windows-observation.ps1 -Expected Suspended` com filho
 ocioso. O técnico suspende após a prontidão e depois acorda o notebook. A análise cruza o aviso,
 o pedido de parada e a saída confirmada com os eventos de energia e a fase `Sleep`.
+
+## Prova presencial do supervisor em bateria
+
+Às 22h57 de 14 de dezembro de 2026, o roteiro `Suspended` passou no notebook em bateria,
+Windows build 26300, com o protocolo 6. O supervisor registrou a notificação `Entering`, aceitou
+o pedido direto de parada e confirmou a saída do filho ocioso. O TRX aprovou uma execução.
+
+| Marco | Horário local ou intervalo |
+| --- | ---: |
+| Aviso de suspensão recebido | 22h57min08,2072173s |
+| Pedido direto de parada | 22h57min08,2078813s |
+| Saída do filho registrada pelo kernel | 22h57min08,2126696s |
+| Entrada em `Sleep` pelo evento 566 | 22h57min08,2202969s |
+| Pedido após o aviso | 0,664 ms |
+| Saída após o aviso | 5,4523 ms |
+| Saída antes de `Sleep`, por correlação com o evento 566 | 7,6273 ms |
+| Duração de `Sleep` no SleepStudy | 25,45481 s |
+
+O Windows passou por uma sessão anterior de `Screen Off` que terminou com o motivo
+`Restricted Standby Battery Drain Budget Exceeded`. A sessão seguinte, identificada por 3,
+entrou na fase `Sleep` 4. A correlação usa a entrada e a saída dessa mesma fase, confirmada
+pelo SleepStudy com alimentação em bateria. O relatório foi gerado após confirmação do Windows.
+
+A saída do filho antecedeu `Sleep` nesta tentativa. A margem observada é de poucos
+milissegundos e ainda exige repetição na bateria e prova na tomada. A confirmação terminal
+chegou ao controlador após o retorno do Windows. O horário do kernel foi usado para medir a
+saída do filho. O campo `WorkerExitMilliseconds` do roteiro inclui essa espera pela retomada.
+O supervisor concluiu o ensaio e encerrou. A qualificação térmica e a matriz completa de carga
+seguem pendentes.
+
+Resultado, TRX, eventos selecionados, cronologia agregada e SleepStudy privado ficam em
+`.artifacts/validation/windows-observation-751144af9ea845229b7cdeade563612a/`.
