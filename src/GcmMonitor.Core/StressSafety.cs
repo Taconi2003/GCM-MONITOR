@@ -82,7 +82,8 @@ public enum WindowsSuspensionNotification { Entering, Resuming }
 /// <summary>Contrato exclusivo da prova ociosa de contenção. Não transporta autorização de carga.</summary>
 public static class SafetyProbeProtocol
 {
-    public const int Version = 6;
+    public const int Version = 7;
+    public const int MaximumDurationMilliseconds = 60000;
     public const int MaximumBytes = 16384;
     public static TimeSpan HeartbeatTimeout => TimeSpan.FromSeconds(3);
     public const string Purpose = "IdleContainmentProbe";

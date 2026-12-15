@@ -11,7 +11,7 @@ if (!OperatingSystem.IsWindows()) return 2;
 // Filho de prova deliberadamente ocioso; não contém gerador de carga ou acesso a sensores/drivers.
 if (args is ["--idle-probe"])
 {
-    await Task.Delay(TimeSpan.FromSeconds(30));
+    await Task.Delay(TimeSpan.FromMilliseconds(SafetyProbeProtocol.MaximumDurationMilliseconds + 15000));
     return 0;
 }
 if (args.Length != 9 || args[0] != "--safety-probe" || args[1] != "--pipe" || args[3] != "--session" ||
@@ -25,7 +25,7 @@ if (args.Length != 9 || args[0] != "--safety-probe" || args[1] != "--pipe" || ar
     return 3;
 }
 
-using var lifetime = new CancellationTokenSource(TimeSpan.FromSeconds(35));
+using var lifetime = new CancellationTokenSource(TimeSpan.FromMilliseconds(SafetyProbeProtocol.MaximumDurationMilliseconds + 35000));
 using var pipe = new NamedPipeClientStream(".", args[2], PipeDirection.InOut, PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly);
 OwnedProcessJob? worker = null;
 WindowsSafetyObservation? environment = null;
@@ -48,7 +48,7 @@ try
         start = await channel.ReadAsync<SafetyProbeStart>(handshake.Token);
     }
     SafetyProbeProtocol.Validate(start.Version, start.SessionId, sessionId, start.Nonce, start.Nonce);
-    if (start.Purpose != SafetyProbeProtocol.Purpose || start.DurationMilliseconds is < 100 or > 15000 || !start.Nonce.All(Uri.IsHexDigit))
+    if (start.Purpose != SafetyProbeProtocol.Purpose || start.DurationMilliseconds is < 100 or > SafetyProbeProtocol.MaximumDurationMilliseconds || !start.Nonce.All(Uri.IsHexDigit))
         throw new InvalidDataException("Prova aceita somente contenção ociosa, com duração interna limitada.");
     var thermal = start.InitialThermalFixture is { } initial ? new IdleThermalWatch(sessionId, initial, Stopwatch.GetTimestamp()) : null;
     if (start.CriticalFixtureCelsius is { } critical &&

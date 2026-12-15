@@ -106,3 +106,39 @@ seguem pendentes.
 
 Resultado, TRX, eventos selecionados, cronologia agregada e SleepStudy privado ficam em
 `.artifacts/validation/windows-observation-751144af9ea845229b7cdeade563612a/`.
+
+## Repetições e coordenação da intervenção
+
+Duas tentativas seguintes terminaram pelo prazo de 15 s com `DurationCompleted`. Na primeira,
+o teste só ficou pronto após a retomada. Na segunda, o processo terminou às 23h05min52,105s
+e o Windows iniciou a suspensão às 23h06min14s. Os dois TRX recusaram a aprovação do cenário
+`Suspended`. As evidências ficam em
+`.artifacts/validation/windows-observation-0ba2fbf745ee4cdcb2feffb088255484/` e
+`.artifacts/validation/windows-observation-528705fd89ee4d5e9e9946d4b8d20c10/`.
+
+O roteiro ganhou a opção `-ShowReadyNotice`, que apresenta um aviso local assim que o
+supervisor confirma prontidão. O protocolo 7 amplia para 60 s o prazo máximo da prova ociosa
+e adapta os limites de vida do auxiliar e de espera do teste. Um caso de regressão exige que
+um pedido acima desse máximo seja recusado antes da criação do filho. A mudança atende à
+coordenação manual do laboratório. O watchdog de heartbeat continua com prazo de três segundos,
+e a idade da consulta sintética mantém o orçamento de seis segundos. O bloqueio de carga real
+continua explícito no produto.
+
+A solução foi recompilada com zero avisos e erros. Passaram 110 testes unitários e 69 de
+integração, com sete casos opt-in fora da suíte rápida. O novo caso de limite aprovou a recusa
+de um pedido de 60.001 ms. TRX da suíte com horário local `23_08_43` e `23_08_45` em
+`.artifacts/TestResults/`.
+
+A repetição física com o protocolo 7 passou em bateria. O aviso de prontidão apareceu às
+23h09min57s e o supervisor registrou `Entering` às 23h10min02,4534202s. O pedido direto ocorreu
+0,4751 ms após esse aviso. O kernel registrou a saída do filho às 23h10min02,4567461s, e o
+evento 566 marcou a entrada em `Sleep` às 23h10min02,4581938s. A saída ficou 3,3259 ms após o
+aviso e 1,4477 ms antes de `Sleep`, pela correlação desses horários.
+O SleepStudy confirmou 31,414909 s na fase `Sleep`, com alimentação em bateria.
+
+As duas medições positivas de dezembro, com protocolos 6 e 7, tiveram margens de 7,6273 ms e
+1,4477 ms antes de `Sleep`. A dispersão observada e as tentativas fora da janela permanecem
+registradas. A margem para carga, a repetição na tomada e a qualificação térmica seguem
+pendentes. A resposta terminal chegou ao controlador após a retomada.
+Evidências da repetição em
+`.artifacts/validation/windows-observation-ffce4ee405d04b81841b944ac1f5e81e/`.

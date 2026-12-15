@@ -167,6 +167,7 @@ public sealed class StressContainmentTests
     [InlineData(1, "IdleContainmentProbe", 1000)]
     [InlineData(SafetyProbeProtocol.Version, "CpuStress", 1000)]
     [InlineData(SafetyProbeProtocol.Version, "IdleContainmentProbe", 300000)]
+    [InlineData(SafetyProbeProtocol.Version, "IdleContainmentProbe", SafetyProbeProtocol.MaximumDurationMilliseconds + 1)]
     public async Task InvalidStartsDoNotCreateAWorker(int version, string purpose, int duration)
     {
         await using var controller = await Probe.ConnectAsync();
@@ -303,7 +304,7 @@ public sealed class StressContainmentTests
         var expected = Enum.Parse<SafetyStopReason>(Environment.GetEnvironmentVariable("GCM_WINDOWS_SIGNAL_EXPECTED")!);
         bool requireTransition = expected != SafetyStopReason.DurationCompleted;
         await using var controller = await Probe.ConnectAsync();
-        var started = await controller.SendStartAsync(requireTransition ? 15000 : 4000, observeWindows: true);
+        var started = await controller.SendStartAsync(requireTransition ? SafetyProbeProtocol.MaximumDurationMilliseconds : 4000, observeWindows: true);
         Assert.Equal("IdleProbeRunning", started.State);
         Assert.True(started.WindowsObservationEnabled);
         using var worker = controller.OpenWorker();
@@ -316,7 +317,7 @@ public sealed class StressContainmentTests
         {
             readyAtUtc = DateTimeOffset.UtcNow;
             await File.WriteAllTextAsync(Path.Combine(output, "ready"), "idle-only");
-            stopped = await controller.ReadAsync(TimeSpan.FromSeconds(25));
+            stopped = await controller.ReadAsync(TimeSpan.FromMilliseconds(SafetyProbeProtocol.MaximumDurationMilliseconds + 10000));
         }
         finally
         {

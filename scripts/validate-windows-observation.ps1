@@ -1,10 +1,21 @@
 param(
     [Parameter(Mandatory)]
     [ValidateSet('PowerChanged', 'Suspended', 'DurationCompleted')]
-    [string]$Expected
+    [string]$Expected,
+    [switch]$ShowReadyNotice
 )
 
 $ErrorActionPreference = 'Stop'
+if ($ShowReadyNotice) {
+    Add-Type -TypeDefinition @'
+using System.Runtime.InteropServices;
+public static class GcmReadyNotice
+{
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+    public static extern int MessageBoxW(nint owner, string text, string caption, uint type);
+}
+'@
+}
 $repo = Split-Path -Parent $PSScriptRoot
 $relativeRun = '.artifacts/validation/windows-observation-' + [Guid]::NewGuid().ToString('N')
 $run = Join-Path $repo $relativeRun
@@ -30,10 +41,16 @@ $test = Start-Process -FilePath $dotnet -ArgumentList $arguments -Environment $e
 try {
     while (!$test.HasExited -and !(Test-Path -LiteralPath $marker)) { Start-Sleep -Milliseconds 150 }
     if (!$test.HasExited -and (Test-Path -LiteralPath $marker)) {
-        switch ($Expected) {
-            'PowerChanged' { Write-Host 'Prova pronta. Troque agora a alimentação entre tomada e bateria.' }
-            'Suspended' { Write-Host 'Prova pronta. Use Suspender no menu do Windows e depois retome a sessão.' }
-            'DurationCompleted' { Write-Host 'Prova pronta. Aguarde o término em estado estável.' }
+        $instruction = switch ($Expected) {
+            'PowerChanged' { 'Prova pronta. Troque agora a alimentação entre tomada e bateria.' }
+            'Suspended' { 'Prova pronta. Use Suspender no menu do Windows e depois retome a sessão.' }
+            'DurationCompleted' { 'Prova pronta. Aguarde o término em estado estável.' }
+        }
+        Write-Host $instruction
+        if ($ShowReadyNotice -and $Expected -ne 'DurationCompleted') {
+            $message = $instruction + "`n`nClique em OK e faça a ação dentro dos próximos 60 segundos."
+            if ($Expected -eq 'Suspended') { $message += "`nAcorde o notebook após cerca de 30 segundos." }
+            $null = [GcmReadyNotice]::MessageBoxW(0, $message, 'GCM Monitor - prova ociosa pronta', 0x50040)
         }
     }
     $test.WaitForExit()
