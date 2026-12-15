@@ -142,3 +142,31 @@ registradas. A margem para carga, a repetição na tomada e a qualificação té
 pendentes. A resposta terminal chegou ao controlador após a retomada.
 Evidências da repetição em
 `.artifacts/validation/windows-observation-ffce4ee405d04b81841b944ac1f5e81e/`.
+
+## Supervisor na tomada, protocolo 7
+
+A tentativa das 23h16 de 14 de dezembro de 2026 recebeu `Entering`, aceitou o pedido direto e
+confirmou a saída do filho ocioso. O subcaso automatizado de notificação e encerramento passou.
+A correlação temporal com a fase de baixo consumo ficou com **antecedência não demonstrada**.
+
+| Marco | Horário local ou intervalo |
+| --- | ---: |
+| Aviso de suspensão recebido | 23h16min03,7660840s |
+| Pedido direto de parada | 23h16min03,7666139s |
+| Entrada em `Sleep` pelo evento 566 | 23h16min03,7711832s |
+| Saída do filho registrada pelo kernel | 23h16min03,7729565s |
+| Pedido após o aviso | 0,5299 ms |
+| Saída após o aviso | 6,8725 ms |
+| Saída depois da marca de entrada em `Sleep` | 1,7733 ms |
+| Duração de `Sleep` no SleepStudy | 0,618109 s |
+
+O SleepStudy confirmou alimentação pela tomada e motivo de saída `Input Mouse`. O cenário 15
+entrou na fase `Sleep` 16. A prova mediu uma fase muito breve. O `Passed` do roteiro confirma
+recebimento do aviso, pedido de parada e encerramento do filho. A aprovação integral também
+depende da análise de antecedência, que falhou em demonstrar a saída anterior nesta tentativa.
+A fase breve e a incerteza da correlação devem acompanhar essa conclusão. Repetir o ensaio
+sem entrada de mouse após a solicitação de suspensão para observar uma fase sustentada e a
+dispersão dos tempos. Os critérios de proteção do estresse continuam pendentes.
+
+Resultado, TRX, eventos selecionados, cronologia e SleepStudy privado em
+`.artifacts/validation/windows-observation-7ada843fc1cd441eb7984631e8173107/`.

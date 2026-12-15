@@ -281,6 +281,7 @@ Evidências em `.artifacts/validation/windows-observation-5f860fdecfaa40c0be3b50
 | Modern Standby, protocolo 5, tomada | O filho saiu 5,831 ms após o aviso. A saída ficou 0,134 ms depois do início de `Sleep` na correlação com SleepStudy e evento 566. A antecedência não foi demonstrada. |
 | Modern Standby, protocolo 6, bateria, build 26300 | Em 14 de dezembro, o filho ocioso saiu 5,4523 ms após o aviso e 7,6273 ms antes de `Sleep`, na correlação com o evento 566. O SleepStudy confirmou 25,45481 s de `Sleep` em bateria. [Rodada de dezembro](../testes/REVALIDACAO_2026-12-14.md). |
 | Modern Standby, protocolo 7, bateria, build 26300 | A repetição com aviso local de prontidão confirmou saída 3,3259 ms após o aviso de suspensão e 1,4477 ms antes de `Sleep`, pela correlação com o evento 566. A janela de intervenção da prova ociosa foi ampliada para 60 s após duas tentativas fora do prazo original de 15 s. [Rodada de dezembro](../testes/REVALIDACAO_2026-12-14.md). |
+| Modern Standby, protocolo 7, tomada, build 26300 | O aviso e a saída do filho ocioso foram confirmados. A saída ocorreu 6,8725 ms após o aviso e 1,7733 ms depois da marca de entrada em `Sleep`. O SleepStudy registrou 0,618109 s em `Sleep`, encerrado por `Input Mouse`. A antecedência permanece sem demonstração. [Rodada de dezembro](../testes/REVALIDACAO_2026-12-14.md). |
 
 O protocolo 5 solicita a parada no próprio aviso de suspensão. As margens de poucos milissegundos
 ficam expostas à latência de entrega do aviso, ao escalonamento sob carga, à saída do processo e à
